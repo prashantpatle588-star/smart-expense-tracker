@@ -91,7 +91,7 @@ app.post('/api/auth/login', async (req, res) => {
 
     const user = result.rows[0];
     const isMatch = await bcrypt.compare(password, user.password_hash || '');
-await pool.query('UPDATE users SET last_login = NOW() WHERE user_id = $1', [user.user_id]);
+    await pool.query('UPDATE users SET last_login = NOW() WHERE user_id = $1', [user.user_id]);
     if (!isMatch) return res.status(400).json({ error: 'Email ya password galat hai.' });
 
     const superAdmin = isSuperAdmin({ userId: user.user_id, email: user.email });
@@ -148,6 +148,7 @@ app.get('/api/users', authenticateToken, async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+
 app.post('/api/groups', authenticateToken, async (req, res) => {
   const { group_name } = req.body;
   if (!group_name || !group_name.trim()) return res.status(400).json({ error: 'Group name zaroori hai.' });
@@ -522,7 +523,7 @@ app.get('/api/groups/:groupId/settlements', authenticateToken, async (req, res) 
         from: userMap[debtors[i].uid],
         toId: creditors[j].uid,
         to: userMap[creditors[j].uid],
-        amount: payAmount.toFixed(2),
+amount: payAmount.toFixed(2),
       });
       debtors[i].amount -= payAmount;
       creditors[j].amount -= payAmount;
@@ -543,7 +544,7 @@ app.get('/api/groups/:groupId/analytics', authenticateToken, async (req, res) =>
     const catRes = await pool.query(
       `SELECT COALESCE(category, 'General') AS category, SUM(amount) AS total
        FROM expenses WHERE group_id = $1 GROUP BY category`,
-[groupId]
+      [groupId]
     );
 
     const budgetRes = await pool.query(
@@ -565,6 +566,11 @@ app.get('/api/groups/:groupId/analytics', authenticateToken, async (req, res) =>
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
+});
+
+// Serve Frontend Index Page on Root
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'PUBLIC', 'index.html'));
 });
 
 const PORT = process.env.PORT || 5000;
