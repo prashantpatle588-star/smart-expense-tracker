@@ -3,352 +3,525 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Expense & Split Tracker</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <title>Smart Expense &amp; Split Tracker</title>
   <style>
     :root {
-      --bg: #f7f9fc;
-      --card-bg: #ffffff;
-      --text: #1f2937;
-      --border: #d1d5db;
-      --th-bg: #f3f4f6;
-      --input-bg: #ffffff;
-    }
-    body.theme-dark {
       --bg: #0f172a;
       --card-bg: #1e293b;
-      --text: #f1f5f9;
+      --text: #f8fafc;
+      --muted: #94a3b8;
       --border: #334155;
-      --th-bg: #334155;
       --input-bg: #0f172a;
+      --th-bg: #162032;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
     }
+
     body.theme-ocean {
-      --bg: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
-      --card-bg: #ffffff;
-      --text: #0c4a6e;
-      --border: #7dd3fc;
-      --th-bg: #e0f2fe;
-      --input-bg: #ffffff;
+      --bg: #081c2c;
+      --card-bg: #0f2d44;
+      --text: #f0f9ff;
+      --muted: #93c5fd;
+      --border: #1e496d;
+      --input-bg: #081c2c;
+      --th-bg: #0b2438;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
     }
-    body.theme-sunset {
-      --bg: linear-gradient(135deg, #ffedd5 0%, #fecdd3 100%);
-      --card-bg: #ffffff;
-      --text: #7c2d12;
-      --border: #fdba74;
-      --th-bg: #ffedd5;
-      --input-bg: #ffffff;
+
+    body.theme-emerald {
+      --bg: #071e19;
+      --card-bg: #0f332b;
+      --text: #ecfdf5;
+      --muted: #86efac;
+      --border: #1d5448;
+      --input-bg: #071e19;
+      --th-bg: #0b2822;
+      --primary: #059669;
+      --primary-hover: #047857;
     }
-    body.theme-forest {
-      --bg: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+
+    body.theme-light {
+      --bg: #f1f5f9;
       --card-bg: #ffffff;
-      --text: #14532d;
-      --border: #86efac;
-      --th-bg: #dcfce7;
-      --input-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --input-bg: #f8fafc;
+      --th-bg: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    body.theme-mint {
+      --bg: #eef7f3;
+      --card-bg: #ffffff;
+      --text: #0f2922;
+      --muted: #3f6258;
+      --border: #b7dfd2;
+      --input-bg: #f6fbf9;
+      --th-bg: #e3f2ed;
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     body {
+      margin: 0;
       font-family: Arial, sans-serif;
-      max-width: 880px;
-      margin: 20px auto;
-      padding: 0 15px 40px;
       background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      transition: background 0.3s, color 0.3s;
+      line-height: 1.45;
     }
-    .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
-    .header-bar h1 { margin: 0; font-size: 24px; }
-    .theme-box { display: flex; align-items: center; gap: 8px; }
-    .theme-box select { width: auto; padding: 6px 10px; margin: 0; }
 
-    .card { background: var(--card-bg); padding: 18px; margin-bottom: 18px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .theme-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .user-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .admin-badge {
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card h3, .card h4 {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: bold;
+    }
+
     input, select, button {
-      padding: 9px 10px; margin: 6px 0; width: 100%; box-sizing: border-box;
-      border-radius: 5px; border: 1px solid var(--border);
-      background: var(--input-bg); color: var(--text);
+      width: 100%;
+      padding: 9px 11px;
+      margin-top: 4px;
+      margin-bottom: 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 14px;
     }
-    button { background: #2563eb; color: #fff; border: none; cursor: pointer; font-weight: bold; }
-    button:hover { background: #1d4ed8; }
-    .btn-green { background: #10b981; }
-    .btn-green:hover { background: #059669; }
-    .btn-amber { background: #f59e0b; width: auto; padding: 5px 10px; font-size: 12px; }
-    .btn-red { background: #ef4444; width: auto; padding: 5px 10px; font-size: 12px; }
-    .btn-small { width: auto; padding: 6px 12px; font-size: 13px; }
 
-    .checkbox-list { margin: 8px 0; }
-    .checkbox-list label { display: inline-block; margin-right: 14px; cursor: pointer; }
-    .checkbox-list input { width: auto; margin-right: 5px; }
-    .custom-split-row { display: flex; align-items: center; gap: 10px; margin: 5px 0; }
-    .custom-split-row span { min-width: 120px; font-weight: bold; }
-    .custom-split-row input { max-width: 160px; margin: 0; }
+    button {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
-    .settlement-item { background: #ecfdf5; color: #065f46; border-left: 4px solid #10b981; padding: 10px; margin: 8px 0; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-    .admin-badge { background: #2563eb; color: #fff; font-size: 12px; padding: 3px 8px; border-radius: 12px; margin-left: 8px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
-    th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
-    th { background: var(--th-bg); }
-    .chart-box { max-width: 320px; margin: 15px auto 0; }
-    .alert-warn { background: #fef3c7; border-left: 5px solid #f59e0b; color: #92400e; padding: 12px; border-radius: 5px; margin: 12px 0; font-weight: bold; }
-    .alert-danger { background: #fee2e2; border-left: 5px solid #ef4444; color: #991b1b; padding: 12px; border-radius: 5px; margin: 12px 0; font-weight: bold; }
-    .flex-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .flex-row input, .flex-row select { flex: 1; min-width: 150px; }
-    .flex-row button { width: auto; white-space: nowrap; }
-    a { color: #3b82f6; }
+    button:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-small {
+      width: auto;
+      display: inline-block;
+      padding: 6px 12px;
+      font-size: 13px;
+      margin: 2px 4px 2px 0;
+    }
+
+    .btn-green {
+      background: #16a34a;
+    }
+
+    .btn-green:hover {
+      background: #15803d;
+    }
+
+    .flex-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .flex-row > input,
+    .flex-row > button {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    .flex-row > button {
+      width: auto;
+      white-space: nowrap;
+    }
+
+    .checkbox-list {
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+
+    .settlement-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--th-bg);
+      color: var(--text);
+      border-left: 4px solid #2563eb;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--th-bg);
+    }
+
+    .auth-wrapper {
+      max-width: 440px;
+      margin: 30px auto;
+    }
   </style>
 </head>
 <body>
-  <div class="header-bar">
-    <h1>Smart Expense & Split Tracker</h1>
-    <div class="theme-box">
-      <label for="themeSelect">Theme:</label>
-      <select id="themeSelect" onchange="changeTheme(this.value)">
-        <option value="light">Light</option>
-        <option value="dark">Dark Mode</option>
-        <option value="ocean">Ocean Blue</option>
-        <option value="sunset">Sunset</option>
-        <option value="forest">Forest Green</option>
-      </select>
-    </div>
-  </div>
-
-  <!-- Auth Section -->
-  <div id="authSection">
-    <!-- 1. Default Login Card (Sirf Email + Password) -->
-    <div id="loginCard" class="card">
-      <h3>Login</h3>
-      <input id="loginEmail" type="email" placeholder="Email" />
-      <input id="loginPassword" type="password" placeholder="Password" />
-      <button onclick="handleLogin()">Login</button>
-      <button type="button" class="btn-green" onclick="openSignupView()">Signup</button>
-      <p id="loginMsg" style="color: #dc2626; font-weight: bold;"></p>
-    </div>
-
-    <!-- 2. Signup View (Naya user naam, email, password se register karega) -->
-    <div id="signupCard" class="card" style="display: none;">
-      <h3>Create New Account (Signup)</h3>
-      <input id="signupName" placeholder="Full Name" />
-      <input id="signupEmail" type="email" placeholder="Email" />
-      <input id="signupPassword" type="password" placeholder="Password (min 6 characters)" />
-      <button class="btn-green" onclick="handleSignup()">Signup</button>
-      <button type="button" style="background: #64748b;" onclick="openLoginView()">Back to Login</button>
-      <p id="signupMsg" style="color: #dc2626; font-weight: bold;"></p>
-    </div>
-  </div>
-
-  <!-- Main App Section -->
-  <div id="appSection" style="display: none;">
-    <div class="top-bar">
-      <div>
-        <span id="welcomeText" style="font-weight: bold; font-size: 16px;"></span>
-        <span id="adminBadge" class="admin-badge" style="display: none;">Super Admin</span>
-      </div>
-      <button class="btn-red" onclick="logout()">Logout</button>
-    </div>
-
-    <!-- 1. Create Group & Group Admin Controls -->
-    <div class="card">
-      <h3>1. Create Group & Group Controls</h3>
-      <div class="flex-row">
-        <input id="groupName" placeholder="New Group Name (e.g., Goa Trip)" />
-        <button onclick="addGroup()">Create Group</button>
-      </div>
-
-      <!-- Ye controls tab dikhenge jab user Super Admin ho YA selected group ka creator ho -->
-      <div id="groupAdminControls" style="display: none;">
-        <hr style="margin: 14px 0; border: 0; border-top: 1px solid var(--border);" />
-<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-  <button type="button" class="btn-small" style="background:#0f766e;" onclick="toggleUsersList()">Users</button>
-</div>
-<div id="allUsersBox" style="display: none; margin: 8px 0 12px; padding: 10px; border: 1px solid var(--border); border-radius: 6px;">
-  <div id="allUsersList"></div>
-
-</div>
-        <label>Select Group to Manage Members / Budget:</label>
-        <select id="manageGroup" onchange="syncGroupSelection(this.value)"></select>
-
-        <div class="flex-row">
-          <input id="inviteEmail" type="email" placeholder="Friend ka registered email daalo" />
-          <button class="btn-green" onclick="inviteMember()">+ Add Member</button>
-        </div>
-
-       <div style="margin: 8px 0;">
-  <button type="button" class="btn-small" style="background:#0284c7;" onclick="toggleGroupMembers()">Group Members</button>
-</div>
-<div id="groupMembersBox" style="display: none; margin: 8px 0; padding: 8px; border: 1px solid var(--border); border-radius: 6px;"></div>
-
-        <div class="flex-row">
-          <input id="budgetInput" type="number" placeholder="Monthly Budget Limit in ₹ (e.g., 10000)" />
-          <button onclick="saveBudget()">Set Budget</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2. Add Expense -->
-    <div class="card">
-      <h3>2. Add Expense</h3>
-      <label>Select Group:</label>
-      <select id="expGroup" onchange="loadGroupMembers(this.value)"></select>
-      <input id="expTitle" placeholder="Expense Title (e.g., Dinner)" />
-      <label>Category:</label>
-      <select id="expCategory">
-        <option value="Food">Food</option>
-        <option value="Travel">Travel</option>
-        <option value="Rent">Rent</option>
-        <option value="Shopping">Shopping</option>
-        <option value="General">General</option>
-      </select>
-      <input id="expAmount" type="number" placeholder="Total Amount in ₹ (e.g., 1000)" />
-      <label>Paid By:</label>
-      <select id="expPaidBy"></select>
-
-      <label>Split Type:</label>
-      <select id="splitType" onchange="toggleSplitMode()">
-        <option value="equal">Equal Split</option>
-        <option value="custom">Custom / Unequal Split (Exact ₹)</option>
-      </select>
-
-      <div id="equalSplitBox">
-        <label>Split Equally Between:</label>
-        <div id="splitUsers" class="checkbox-list"></div>
-      </div>
-
-      <div id="customSplitBox" style="display: none;">
-        <label>Har member ka exact amount daalo:</label>
-        <div id="customSplitInputs"></div>
-      </div>
-
-      <label>Upload Bill / Receipt Photo (Optional):</label>
-      <input id="expReceipt" type="file" accept="image/*" />
-      <button onclick="addExpense()">Add Expense</button>
-    </div>
-
-    <!-- 3. Group Dashboard -->
-    <div class="card">
-      <h3>3. Group Dashboard</h3>
-      <label>Select Group to View:</label>
-      <select id="viewGroup" onchange="onViewGroupChange(this.value)"></select>
-
-      <!-- Manage Groups button sirf un groups ke liye dikhega jinka user Super Admin ya Creator hai -->
-      <div id="groupManageWrapper" style="display: none; margin: 8px 0;">
-        <button type="button" class="btn-small" style="background:#475569;" onclick="toggleManageGroups()">Manage Groups (Edit / Delete)</button>
-        <div id="groupManageBox" style="display: none; margin-top: 8px; padding: 10px; border: 1px solid var(--border); border-radius: 6px;">
-          <div id="groupListBox"></div>
-        </div>
-      </div>
-
-      <button onclick="loadGroupDashboard()">Load Dashboard</button>
-
-      <div id="budgetAlertBox"></div>
-
-      <h4 style="margin-top: 18px;">Who Owes Whom (Mark as Paid)</h4>
-      <div id="settlementOutput"></div>
-
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 18px; flex-wrap:wrap; gap:8px;">
-        <h4 style="margin:0;">Expense History</h4>
-        <button class="btn-green btn-small" onclick="exportCSV()">Download CSV</button>
-      </div>
-
-      <div class="flex-row" style="margin-top: 10px;">
-        <input id="searchInput" placeholder="Search by title or payer..." oninput="renderExpenseTable()" />
-        <select id="filterCategory" onchange="renderExpenseTable()">
-          <option value="ALL">All Categories</option>
-          <option value="Food">Food</option>
-          <option value="Travel">Travel</option>
-          <option value="Rent">Rent</option>
-          <option value="Shopping">Shopping</option>
-          <option value="General">General</option>
+  <div class="container">
+    <!-- Top Header -->
+    <div class="topbar">
+      <h1>Smart Expense &amp; Split Tracker</h1>
+      <div class="theme-box">
+        <label for="themeSelect" style="margin: 0;">Theme:</label>
+        <select id="themeSelect" onchange="applyTheme(this.value)" style="width: auto; margin: 0;">
+          <option value="slate">Slate Dark</option>
+          <option value="ocean">Ocean Midnight</option>
+          <option value="emerald">Emerald Night</option>
+          <option value="light">Warm Daylight</option>
+          <option value="mint">Mint Breeze</option>
         </select>
       </div>
+    </div>
 
-      <div id="historyOutput"></div>
+    <!-- Auth Section -->
+    <div id="authSection" class="auth-wrapper">
+      <!-- 1. Default Login Card (Sirf Email + Password) -->
+      <div id="loginCard" class="card">
+        <h3>Login</h3>
+        <input id="loginEmail" type="email" placeholder="Email" />
+        <input id="loginPassword" type="password" placeholder="Password" />
+        <button type="button" onclick="handleLogin()">Login</button>
+        <button type="button" class="btn-green" onclick="openSignupView()">Signup</button>
+        <p id="loginMsg" style="color: #dc2626; font-weight: bold; margin-bottom: 0;"></p>
+      </div>
 
-      <h4 style="margin-top: 18px;">Category Spending Chart</h4>
-      <div class="chart-box">
-        <canvas id="categoryChart"></canvas>
+      <!-- 2. Signup View -->
+      <div id="signupCard" class="card" style="display: none;">
+        <h3>Create New Account (Signup)</h3>
+        <input id="signupName" placeholder="Full Name" />
+        <input id="signupEmail" type="email" placeholder="Email" />
+        <input id="signupPassword" type="password" placeholder="Password (min 6 characters)" />
+        <button type="button" class="btn-green" onclick="handleSignup()">Signup</button>
+        <button type="button" style="background: #64748b;" onclick="openLoginView()">Back to Login</button>
+        <p id="signupMsg" style="color: #dc2626; font-weight: bold; margin-bottom: 0;"></p>
+      </div>
+    </div>
+
+    <!-- Main App Section -->
+    <div id="mainApp" style="display: none;">
+      <!-- User Bar + Account Button (Change Password + Logout inside) -->
+      <div class="user-bar">
+        <div>
+          <span id="welcomeText" style="font-weight: bold; font-size: 16px;"></span>
+          <span id="adminBadge" class="admin-badge" style="display: none;">Super Admin</span>
+        </div>
+
+        <div style="position: relative;">
+          <button type="button" class="btn-small" style="background: #334155;" onclick="toggleAccountMenu()">Account</button>
+
+          <div id="accountMenuBox" style="display: none; margin-top: 8px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--card-bg); min-width: 240px;">
+            <button type="button" class="btn-small" style="background: #d97706;" onclick="toggleChangePassword()">Change Password</button>
+            <button type="button" class="btn-small" style="background: #dc2626;" onclick="logout()">Logout</button>
+
+            <div id="changePasswordBox" style="display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);">
+              <h4 style="margin-top: 0;">Change Password</h4>
+              <input id="currentPwd" type="password" placeholder="Current (Purana) Password" />
+              <input id="newPwd" type="password" placeholder="New Password (min 6 characters)" />
+              <input id="confirmNewPwd" type="password" placeholder="Confirm New Password" />
+              <button type="button" class="btn-green" onclick="handleChangePassword()">Update Password</button>
+              <button type="button" style="background: #64748b;" onclick="toggleChangePassword()">Cancel</button>
+              <p id="changePwdMsg" style="font-weight: bold; margin-bottom: 0;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Column Dashboard -->
+      <div class="dashboard-grid">
+        <!-- 1. Create Group & Group Controls -->
+        <div class="card">
+          <h3>1. Create Group &amp; Group Controls</h3>
+          <div class="flex-row">
+            <input id="groupName" placeholder="New Group Name (e.g., Goa Trip)" />
+            <button type="button" onclick="addGroup()">Create Group</button>
+          </div>
+
+          <!-- Group Admin / Super Admin Controls -->
+          <div id="groupAdminControls" style="display: none;">
+            <hr style="margin: 14px 0; border: 0; border-top: 1px solid var(--border);" />
+
+            <!-- Super Admin Users Button -->
+            <div id="superAdminUsersSection" style="display: none; margin-bottom: 10px;">
+              <button type="button" class="btn-small" style="background: #0f766e;" onclick="toggleUsersList()">Users</button>
+              <div id="allUsersBox" style="display: none; margin-top: 8px; padding: 10px; border: 1px solid var(--border); border-radius: 6px;">
+                <div id="allUsersList"></div>
+              </div>
+            </div>
+
+            <label for="manageGroup">Select Group to Manage:</label>
+            <select id="manageGroup" onchange="syncGroupSelection(this.value)"></select>
+
+            <div class="flex-row" style="margin-top: 6px;">
+              <input id="renameGroupInput" placeholder="New Group Name (Edit)" />
+              <button type="button" onclick="renameGroup()">Rename</button>
+            </div>
+            <button type="button" style="background: #dc2626; margin-top: 6px;" onclick="deleteCurrentGroup()">Delete Group</button>
+            <p id="groupManageMsg" style="font-weight: bold; margin: 4px 0 8px 0;"></p>
+
+            <div class="flex-row" style="margin-top: 8px;">
+              <input id="inviteEmail" type="email" placeholder="Friend ka registered email daalo" />
+              <button type="button" class="btn-green" onclick="inviteMember()">+ Add Member</button>
+            </div>
+
+            <!-- Group Members Button & Hidden List -->
+            <div style="margin: 8px 0;">
+              <button type="button" class="btn-small" style="background: #0284c7;" onclick="toggleGroupMembers()">Group Members</button>
+            </div>
+            <div id="groupMembersBox" style="display: none; margin: 8px 0; padding: 8px; border: 1px solid var(--border); border-radius: 6px;"></div>
+
+            <div class="flex-row" style="margin-top: 8px;">
+              <input id="budgetInput" type="number" placeholder="Monthly Budget Limit in ₹ (e.g., 10000)" />
+              <button type="button" onclick="saveBudget()">Set Budget</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Add Expense -->
+        <div class="card">
+          <h3>2. Add Expense</h3>
+
+          <label for="expenseGroup">Select Group:</label>
+          <select id="expenseGroup" onchange="syncGroupSelection(this.value)"></select>
+
+          <label for="expenseTitle">Expense Title (e.g., Dinner):</label>
+          <input id="expenseTitle" placeholder="Expense Title (e.g., Dinner)" />
+
+          <label for="expenseCategory">Category:</label>
+          <select id="expenseCategory">
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Stay">Stay</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Bills">Bills</option>
+            <option value="General">General</option>
+          </select>
+
+          <label for="expenseAmount">Total Amount in ₹:</label>
+          <input id="expenseAmount" type="number" step="0.01" placeholder="Total Amount in ₹ (e.g., 1200)" />
+
+          <label for="paidBySelect">Paid By:</label>
+          <select id="paidBySelect"></select>
+
+          <label for="splitType">Split Type:</label>
+          <select id="splitType" onchange="toggleSplitInputs()">
+            <option value="equal">Equal Split</option>
+            <option value="custom">Custom Split</option>
+          </select>
+
+          <div id="equalSplitBox">
+            <label>Split Equally Between:</label>
+            <div id="equalSplitMembers" class="checkbox-list"></div>
+          </div>
+
+          <div id="customSplitBox" style="display: none;">
+            <label>Custom Share Per Member (₹):</label>
+            <div id="customSplitMembers" class="checkbox-list"></div>
+          </div>
+
+          <label for="receiptFile">Upload Bill / Receipt:</label>
+          <input id="receiptFile" type="file" accept="image/*,.pdf" />
+
+          <button type="button" class="btn-green" onclick="addExpense()">Save Expense</button>
+          <p id="expenseMsg" style="font-weight: bold; margin-bottom: 0;"></p>
+        </div>
+
+        <!-- 3. Group Dashboard -->
+        <div class="card">
+          <h3>3. Group Dashboard</h3>
+
+          <label for="viewGroup">Select Group to View:</label>
+          <select id="viewGroup" onchange="syncGroupSelection(this.value)"></select>
+
+          <button type="button" onclick="loadDashboard()">Load Dashboard</button>
+
+          <div id="budgetStatusBox" style="margin: 10px 0;"></div>
+
+          <h4>Who Owes Whom (Mark as Paid)</h4>
+          <div id="settlementsBox"></div>
+
+          <h4>Category Analytics</h4>
+          <div id="analyticsBox" style="margin-bottom: 10px;"></div>
+
+          <h4>Expense History</h4>
+          <input id="searchExpense" placeholder="Search by title or payer..." oninput="renderExpensesTable()" />
+          <select id="filterCategory" onchange="renderExpensesTable()">
+            <option value="">All Categories</option>
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Stay">Stay</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Bills">Bills</option>
+            <option value="General">General</option>
+          </select>
+
+          <button type="button" class="btn-small btn-green" onclick="downloadCSV()">Download CSV</button>
+
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th>Paid By</th>
+                  <th>Receipt</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="expensesTbody"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    let allGroups = [];
-    let currentExpenses = [];
-    let currentMembers = [];
-    let isSuperAdmin = false;
+    let currentUser = null;
     let currentUserId = null;
-    let chartInstance = null;
+    let isSuperAdmin = false;
+    let groupsList = [];
+    let currentMembers = [];
+    let currentExpenses = [];
 
-    function changeTheme(theme) {
-      document.body.className = theme === 'light' ? '' : `theme-${theme}`;
-      localStorage.setItem('appTheme', theme);
-    }
-    const savedTheme = localStorage.getItem('appTheme') || 'light';
-    document.getElementById('themeSelect').value = savedTheme;
-    changeTheme(savedTheme);
+    const THEME_CLASSES = ['theme-ocean', 'theme-emerald', 'theme-light', 'theme-mint'];
 
-    function getAuthHeaders(isJson = true) {
-      const headers = { 'Authorization': `Bearer ${sessionStorage.getItem('token')}` };
-      if (isJson) headers['Content-Type'] = 'application/json';
-      return headers;
-    }
-
-    function canUserManageGroup(groupId) {
-      if (isSuperAdmin) return true;
-      const g = allGroups.find((item) => Number(item.group_id) === Number(groupId));
-      return g && Number(g.created_by) === Number(currentUserId);
+    function applyTheme(theme) {
+      document.body.classList.remove(...THEME_CLASSES);
+      if (theme === 'ocean') document.body.classList.add('theme-ocean');
+      else if (theme === 'emerald') document.body.classList.add('theme-emerald');
+      else if (theme === 'light') document.body.classList.add('theme-light');
+      else if (theme === 'mint') document.body.classList.add('theme-mint');
+      sessionStorage.setItem('theme', theme || 'slate');
     }
 
-    function canUserModifyExpense(exp) {
-      if (isSuperAdmin) return true;
-      const ownerId = exp.created_by || exp.paid_by;
-      return Number(ownerId) === Number(currentUserId);
-    }
+    (function initTheme() {
+      const savedTheme = sessionStorage.getItem('theme') || 'slate';
+      const sel = document.getElementById('themeSelect');
+      if (sel) sel.value = savedTheme;
+      applyTheme(savedTheme);
+    })();
 
-    function updateGroupPermissionUI(groupId) {
-      const allowed = canUserManageGroup(groupId);
-      document.getElementById('groupAdminControls').style.display = allowed ? 'block' : 'none';
-      document.getElementById('groupManageWrapper').style.display = allowed ? 'block' : 'none';
-      if (!allowed) {
-        document.getElementById('groupManageBox').style.display = 'none';
-      }
-      renderManageableGroupsList();
-    }
-
-    function renderManageableGroupsList() {
-      const listBox = document.getElementById('groupListBox');
-      if (!listBox) return;
-      const manageable = allGroups.filter((g) => canUserManageGroup(g.group_id));
-      if (manageable.length === 0) {
-        listBox.innerHTML = '<p>Aapke paas edit/delete karne ke liye koi group nahi hai.</p>';
-      } else {
-        listBox.innerHTML = manageable
-          .map(
-            (g) => `
-            <div class="settlement-item" style="background: var(--th-bg); color: var(--text); border-left-color: #2563eb;">
-              <span><strong>${g.group_name}</strong></span>
-              <div style="display:flex; gap:6px;">
-                <button class="btn-amber" onclick="editGroup(${g.group_id}, '${g.group_name.replace(/'/g, "\\'")}')">Edit</button>
-                <button class="btn-red" onclick="deleteGroup(${g.group_id})">Delete</button>
-              </div>
-            </div>`
-          )
-          .join('');
-      }
-    }
-
-    function checkAuth() {
+    function getAuthHeaders() {
       const token = sessionStorage.getItem('token');
-      const userName = sessionStorage.getItem('userName');
-      if (token) {
-        document.getElementById('authSection').style.display = 'none';
-        document.getElementById('appSection').style.display = 'block';
-        document.getElementById('welcomeText').innerText = `Welcome, ${userName}`;
-        loadData();
-      } else {
-        document.getElementById('authSection').style.display = 'block';
-        document.getElementById('appSection').style.display = 'none';
-      }
+      return {
+        'Content-Type': 'application/json',
+        Authorization: token ? `Bearer ${token}` : '',
+      };
     }
 
     function openSignupView() {
@@ -376,10 +549,17 @@
         }),
       });
       const data = await res.json();
-      if (!res.ok) return (document.getElementById('signupMsg').innerText = data.error);
+      if (!res.ok) {
+        document.getElementById('signupMsg').innerText = data.error || 'Signup fail ho gaya.';
+        return;
+      }
       sessionStorage.setItem('token', data.token);
-      sessionStorage.setItem('userName', data.user.full_name);
-      checkAuth();
+      if (data.user) {
+        currentUser = data.user;
+        currentUserId = data.user.user_id;
+        sessionStorage.setItem('userName', data.user.full_name || '');
+      }
+      await checkAuth();
     }
 
     async function handleLogin() {
@@ -392,209 +572,334 @@
         }),
       });
       const data = await res.json();
-      if (!res.ok) return (document.getElementById('loginMsg').innerText = data.error);
+      if (!res.ok) {
+        document.getElementById('loginMsg').innerText = data.error || 'Login fail ho gaya.';
+        return;
+      }
       sessionStorage.setItem('token', data.token);
-      sessionStorage.setItem('userName', data.user.full_name);
-      checkAuth();
+      if (data.user) {
+        currentUser = data.user;
+        currentUserId = data.user.user_id;
+        sessionStorage.setItem('userName', data.user.full_name || '');
+      }
+      await checkAuth();
+    }
+
+    function toggleAccountMenu() {
+      const menu = document.getElementById('accountMenuBox');
+      if (!menu) return;
+      const isHidden = menu.style.display === 'none';
+      menu.style.display = isHidden ? 'block' : 'none';
+      if (!isHidden) {
+        const pwdBox = document.getElementById('changePasswordBox');
+        if (pwdBox) pwdBox.style.display = 'none';
+      }
+    }
+
+    function toggleChangePassword() {
+      const box = document.getElementById('changePasswordBox');
+      if (!box) return;
+      const isHidden = box.style.display === 'none';
+      box.style.display = isHidden ? 'block' : 'none';
+      document.getElementById('changePwdMsg').innerText = '';
+      document.getElementById('currentPwd').value = '';
+      document.getElementById('newPwd').value = '';
+      document.getElementById('confirmNewPwd').value = '';
+    }
+
+    async function handleChangePassword() {
+      const currentPassword = document.getElementById('currentPwd').value;
+      const newPassword = document.getElementById('newPwd').value;
+      const confirmPassword = document.getElementById('confirmNewPwd').value;
+      const msgEl = document.getElementById('changePwdMsg');
+
+      if (!currentPassword || !newPassword || !confirmPassword) {
+        msgEl.style.color = '#dc2626';
+        msgEl.innerText = 'Teeno fields bharna zaroori hai.';
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        msgEl.style.color = '#dc2626';
+        msgEl.innerText = 'New Password aur Confirm Password match nahi kar rahe.';
+        return;
+      }
+
+      const res = await fetch('/api/auth/change-password', {
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ currentPassword, newPassword }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        msgEl.style.color = '#dc2626';
+        msgEl.innerText = data.error || 'Password update nahi ho paaya.';
+        return;
+      }
+
+      msgEl.style.color = '#16a34a';
+      msgEl.innerText = data.message || 'Password successfully change ho gaya!';
+      setTimeout(() => {
+        const pwdBox = document.getElementById('changePasswordBox');
+        if (pwdBox) pwdBox.style.display = 'none';
+      }, 1500);
     }
 
     function logout() {
+      const menu = document.getElementById('accountMenuBox');
+      const pwdBox = document.getElementById('changePasswordBox');
+      if (menu) menu.style.display = 'none';
+      if (pwdBox) pwdBox.style.display = 'none';
+
       sessionStorage.removeItem('token');
       sessionStorage.removeItem('userName');
+      currentUser = null;
+      currentUserId = null;
+      isSuperAdmin = false;
       openLoginView();
       checkAuth();
     }
 
-    function toggleManageGroups() {
-      const box = document.getElementById('groupManageBox');
-      const isHidden = box.style.display === 'none';
-      box.style.display = isHidden ? 'block' : 'none';
-      if (isHidden) renderManageableGroupsList();
-    }
-async function toggleUsersList() {
-  const box = document.getElementById('allUsersBox');
-  const listEl = document.getElementById('allUsersList');
-  if (!box || !listEl) return;
+    async function checkAuth(preferredGroupId = null) {
+      const token = sessionStorage.getItem('token');
+      const authSec = document.getElementById('authSection');
+      const mainApp = document.getElementById('mainApp');
 
-  const isHidden = box.style.display === 'none';
-  box.style.display = isHidden ? 'block' : 'none';
-  if (!isHidden) return;
+      if (!token) {
+        authSec.style.display = 'block';
+        mainApp.style.display = 'none';
+        return;
+      }
 
-  listEl.innerHTML = '<p>Loading logged-in users...</p>';
-
-  const res = await fetch('/api/users', { headers: getAuthHeaders() });
-  const data = await res.json();
-  if (!res.ok) {
-    listEl.innerHTML = `<p style="color:#dc2626;">${data.error || 'Users load nahi ho paaye.'}</p>`;
-    return;
-  }
-
-  const users = data.users || [];
-  if (users.length === 0) {
-    listEl.innerHTML = '<p>Abhi tak kisi user ne login nahi kiya hai.</p>';
-    return;
-  }
-
-  listEl.innerHTML = users
-    .map((u) => {
-      const loginTime = u.last_login ? new Date(u.last_login).toLocaleString('en-IN') : '';
-      return `
-        <div class="settlement-item" style="background: var(--th-bg); color: var(--text); border-left-color: #0f766e; padding: 7px 10px;">
-          <span>
-            <strong>#${u.user_id} — ${u.full_name}</strong> (${u.email})
-            ${loginTime ? `<br><small style="opacity:0.8;">Last Login: ${loginTime}</small>` : ''}
-          </span>
-        </div>`;
-    })
-    .join('');
-}
-function toggleGroupMembers() {
-  const box = document.getElementById('groupMembersBox');
-  if (!box) return;
-  box.style.display = box.style.display === 'none' ? 'block' : 'none';
-}
-    async function loadData() {
       const res = await fetch('/api/init', { headers: getAuthHeaders() });
-      if (res.status === 401 || res.status === 403) return logout();
+      if (!res.ok) {
+        sessionStorage.removeItem('token');
+        authSec.style.display = 'block';
+        mainApp.style.display = 'none';
+        return;
+      }
+
       const data = await res.json();
-
-      allGroups = data.groups || [];
-      isSuperAdmin = Boolean(data.isSuperAdmin);
       currentUserId = data.currentUserId;
+      isSuperAdmin = Boolean(data.isSuperAdmin);
+      groupsList = data.groups || [];
+
+      authSec.style.display = 'none';
+      mainApp.style.display = 'block';
+
+      const displayName =
+        (currentUser && currentUser.full_name) ||
+        sessionStorage.getItem('userName') ||
+        'User';
+      document.getElementById('welcomeText').innerText = `Welcome, ${displayName}`;
       document.getElementById('adminBadge').style.display = isSuperAdmin ? 'inline-block' : 'none';
+      document.getElementById('superAdminUsersSection').style.display = isSuperAdmin ? 'block' : 'none';
 
-      const groupOptions = allGroups.map((g) => `<option value="${g.group_id}">${g.group_name}</option>`).join('');
-      document.getElementById('manageGroup').innerHTML = groupOptions;
-      document.getElementById('expGroup').innerHTML = groupOptions;
-      document.getElementById('viewGroup').innerHTML = groupOptions;
-
-      if (allGroups.length > 0) {
-        const activeId = allGroups[0].group_id;
-        updateGroupPermissionUI(activeId);
-        loadGroupMembers(activeId);
+      populateGroupDropdowns();
+      if (groupsList.length > 0) {
+        const matched =
+          preferredGroupId && groupsList.some((g) => String(g.group_id) === String(preferredGroupId))
+            ? preferredGroupId
+            : groupsList[0].group_id;
+        syncGroupSelection(matched);
       } else {
         document.getElementById('groupAdminControls').style.display = 'none';
-        document.getElementById('groupManageWrapper').style.display = 'none';
+        document.getElementById('settlementsBox').innerHTML = '';
+        document.getElementById('analyticsBox').innerHTML = '';
+        document.getElementById('budgetStatusBox').innerHTML = '';
+        currentExpenses = [];
+        renderExpensesTable();
       }
+    }
+
+    function populateGroupDropdowns() {
+      const selects = ['manageGroup', 'expenseGroup', 'viewGroup'];
+      selects.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = groupsList
+          .map((g) => `<option value="${g.group_id}">${g.group_name}</option>`)
+          .join('');
+      });
     }
 
     function syncGroupSelection(groupId) {
-      document.getElementById('expGroup').value = groupId;
-      document.getElementById('viewGroup').value = groupId;
-      updateGroupPermissionUI(groupId);
-      loadGroupMembers(groupId);
-    }
-
-    function onViewGroupChange(groupId) {
-      document.getElementById('manageGroup').value = groupId;
-      document.getElementById('expGroup').value = groupId;
-      updateGroupPermissionUI(groupId);
-      loadGroupMembers(groupId);
-    }
-
-    async function editGroup(groupId, oldName) {
-      const group_name = prompt('Naya Group Name daalo:', oldName);
-      if (!group_name || !group_name.trim()) return;
-      const res = await fetch(`/api/groups/${groupId}`, {
-        method: 'PUT',
-        headers: getAuthHeaders(),
-        body: JSON.stringify({ group_name: group_name.trim() }),
-      });
-      const data = await res.json();
-      if (res.ok) loadData();
-      else alert(data.error);
-    }
-
-    async function deleteGroup(groupId) {
-      if (!confirm('Is group aur iske saare expenses ko delete karna hai?')) return;
-      const res = await fetch(`/api/groups/${groupId}`, {
-        method: 'DELETE',
-        headers: getAuthHeaders(),
-      });
-      const data = await res.json();
-      if (res.ok) {
-        loadData();
-        document.getElementById('settlementOutput').innerHTML = '';
-        document.getElementById('historyOutput').innerHTML = '';
-      } else alert(data.error);
-    }
-
-    function toggleSplitMode() {
-      const type = document.getElementById('splitType').value;
-      document.getElementById('equalSplitBox').style.display = type === 'equal' ? 'block' : 'none';
-      document.getElementById('customSplitBox').style.display = type === 'custom' ? 'block' : 'none';
-    }
-
-    async function loadGroupMembers(groupId) {
       if (!groupId) return;
-      const res = await fetch(`/api/groups/${groupId}/members`, { headers: getAuthHeaders() });
-      const data = await res.json();
-      currentMembers = data.members || [];
-
-      document.getElementById('expPaidBy').innerHTML = currentMembers
-        .map((u) => `<option value="${u.user_id}">${u.full_name}</option>`)
-        .join('');
-
-      document.getElementById('splitUsers').innerHTML = currentMembers
-        .map((u) => `<label><input type="checkbox" value="${u.user_id}" checked />${u.full_name}</label>`)
-        .join('');
-
-      document.getElementById('customSplitInputs').innerHTML = currentMembers
-        .map(
-          (u) => `
-          <div class="custom-split-row">
-            <span>${u.full_name}</span>
-            <input type="number" class="custom-share-input" data-userid="${u.user_id}" placeholder="₹ Amount" value="0" />
-          </div>`
-        )
-        .join('');
-
-      const membersBox = document.getElementById('groupMembersBox');
-      if (membersBox && canUserManageGroup(groupId)) {
-        membersBox.innerHTML =
-          currentMembers.length === 0
-            ? '<p>Is group mein koi member nahi hai.</p>'
-            : currentMembers
-                .map(
-                  (m) => `
-                  <div class="settlement-item" style="background: var(--th-bg); color: var(--text); border-left-color: #10b981; padding: 6px 10px;">
-                    <span>${m.full_name} (${m.email})</span>
-                    <button class="btn-red" onclick="removeMember(${groupId}, ${m.user_id})">Remove</button>
-                  </div>`
-                )
-                .join('');
-      }
-    }
-
-    async function removeMember(groupId, memberId) {
-      if (!confirm('Is member ko group se hatana hai?')) return;
-      const res = await fetch(`/api/groups/${groupId}/members/${memberId}`, {
-        method: 'DELETE',
-        headers: getAuthHeaders(),
+      ['manageGroup', 'expenseGroup', 'viewGroup'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = String(groupId);
       });
-      const data = await res.json();
-      alert(data.message || data.error);
-      if (res.ok) loadGroupMembers(groupId);
+
+      const grp = groupsList.find((g) => String(g.group_id) === String(groupId));
+      const canManage =
+        isSuperAdmin ||
+        (grp && currentUserId !== null && String(grp.created_by) === String(currentUserId));
+
+      document.getElementById('groupAdminControls').style.display = canManage ? 'block' : 'none';
+      const msgEl = document.getElementById('groupManageMsg');
+      if (msgEl) msgEl.innerText = '';
+
+      if (grp) {
+        if (document.getElementById('budgetInput')) {
+          document.getElementById('budgetInput').value = grp.monthly_budget || '';
+        }
+        if (document.getElementById('renameGroupInput')) {
+          document.getElementById('renameGroupInput').value = grp.group_name || '';
+        }
+      }
+
+      loadGroupMembers(groupId);
+      loadDashboard();
     }
 
     async function addGroup() {
-      const group_name = document.getElementById('groupName').value;
-      if (!group_name.trim()) return alert('Group name daalo!');
+      const nameInput = document.getElementById('groupName');
+      const group_name = nameInput.value.trim();
+      if (!group_name) return;
+
       const res = await fetch('/api/groups', {
         method: 'POST',
         headers: getAuthHeaders(),
         body: JSON.stringify({ group_name }),
       });
-      if (res.ok) {
-        document.getElementById('groupName').value = '';
-        loadData();
+      const data = await res.json();
+      if (!res.ok) return alert(data.error || 'Group create nahi ho paaya.');
+
+      nameInput.value = '';
+      await checkAuth(data.group_id);
+    }
+
+    async function renameGroup() {
+      const selectEl = document.getElementById('manageGroup');
+      const inputEl = document.getElementById('renameGroupInput');
+      const msgEl = document.getElementById('groupManageMsg');
+      const groupId = selectEl ? selectEl.value : '';
+      const group_name = inputEl ? inputEl.value.trim() : '';
+
+      if (msgEl) msgEl.innerText = '';
+      if (!groupId) {
+        if (msgEl) {
+          msgEl.style.color = '#dc2626';
+          msgEl.innerText = 'Pehle group select karo.';
+        }
+        return;
+      }
+      if (!group_name) {
+        if (msgEl) {
+          msgEl.style.color = '#dc2626';
+          msgEl.innerText = 'Naya group name likho.';
+        }
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/groups/${encodeURIComponent(groupId)}`, {
+          method: 'PUT',
+          headers: getAuthHeaders(),
+          body: JSON.stringify({ group_name }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          if (msgEl) {
+            msgEl.style.color = '#dc2626';
+            msgEl.innerText = data.error || 'Group rename nahi ho paaya.';
+          }
+          return;
+        }
+
+        await checkAuth(groupId);
+        const updatedMsg = document.getElementById('groupManageMsg');
+        if (updatedMsg) {
+          updatedMsg.style.color = '#16a34a';
+          updatedMsg.innerText = data.message || 'Group name updated!';
+        }
+      } catch (err) {
+        if (msgEl) {
+          msgEl.style.color = '#dc2626';
+          msgEl.innerText = 'Network/server error aaya.';
+        }
+      }
+    }
+
+    async function deleteCurrentGroup() {
+      const groupId = document.getElementById('manageGroup').value;
+      if (!groupId) return;
+      if (!confirm('Kya aap is group ko delete karna chahte hain?')) return;
+
+      const res = await fetch(`/api/groups/${encodeURIComponent(groupId)}`, {
+        method: 'DELETE',
+        headers: getAuthHeaders(),
+      });
+      const data = await res.json();
+      if (!res.ok) return alert(data.error || 'Group delete nahi ho paaya.');
+
+      await checkAuth();
+    }
+
+    function toggleGroupMembers() {
+      const box = document.getElementById('groupMembersBox');
+      if (!box) return;
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    async function loadGroupMembers(groupId) {
+      const res = await fetch(`/api/groups/${groupId}/members`, { headers: getAuthHeaders() });
+      const data = await res.json();
+      currentMembers = res.ok ? (data.members || []) : [];
+
+      const membersBox = document.getElementById('groupMembersBox');
+      if (membersBox) {
+        membersBox.innerHTML = currentMembers.length
+          ? currentMembers
+              .map(
+                (m) => `
+                  <div class="settlement-item" style="margin-bottom: 6px;">
+                    <span><strong>${m.full_name}</strong> (${m.email})</span>
+                    <button type="button" class="btn-small" style="background: #dc2626;" onclick="removeMember(${groupId}, ${m.user_id})">Remove</button>
+                  </div>`
+              )
+              .join('')
+          : '<p style="margin: 0;">Is group mein koi member nahi hai.</p>';
+      }
+
+      const paidBySelect = document.getElementById('paidBySelect');
+      if (paidBySelect) {
+        paidBySelect.innerHTML = currentMembers
+          .map((m) => `<option value="${m.user_id}">${m.full_name}</option>`)
+          .join('');
+      }
+
+      const equalBox = document.getElementById('equalSplitMembers');
+      if (equalBox) {
+        equalBox.innerHTML = currentMembers
+          .map(
+            (m) => `
+              <label style="display: flex; align-items: center; gap: 8px; margin: 4px 0; color: var(--text); font-weight: normal;">
+                <input type="checkbox" class="equal-member-cb" value="${m.user_id}" checked style="width: auto; margin: 0;" />
+                <span>${m.full_name}</span>
+              </label>`
+          )
+          .join('');
+      }
+
+      const customBox = document.getElementById('customSplitMembers');
+      if (customBox) {
+        customBox.innerHTML = currentMembers
+          .map(
+            (m) => `
+              <div class="flex-row" style="margin: 6px 0;">
+                <span style="flex: 1;">${m.full_name}</span>
+                <input type="number" step="0.01" class="custom-share-input" data-user-id="${m.user_id}" placeholder="₹ Share" style="width: 120px;" />
+              </div>`
+          )
+          .join('');
       }
     }
 
     async function inviteMember() {
       const groupId = document.getElementById('manageGroup').value;
-      const email = document.getElementById('inviteEmail').value;
-      if (!groupId || !email) return alert('Group select karo aur email daalo!');
+      const email = document.getElementById('inviteEmail').value.trim();
+      if (!groupId || !email) return;
 
       const res = await fetch(`/api/groups/${groupId}/members`, {
         method: 'POST',
@@ -602,241 +907,298 @@ function toggleGroupMembers() {
         body: JSON.stringify({ email }),
       });
       const data = await res.json();
-      alert(data.message || data.error);
-      if (res.ok) {
-        document.getElementById('inviteEmail').value = '';
-        loadGroupMembers(groupId);
-      }
+      if (!res.ok) return alert(data.error || 'Member add nahi ho paaya.');
+
+      document.getElementById('inviteEmail').value = '';
+      loadGroupMembers(groupId);
+      loadDashboard();
+    }
+
+    async function removeMember(groupId, userId) {
+      const res = await fetch(`/api/groups/${groupId}/members/${userId}`, {
+        method: 'DELETE',
+        headers: getAuthHeaders(),
+      });
+      const data = await res.json();
+      if (!res.ok) return alert(data.error || 'Member remove nahi ho paaya.');
+      loadGroupMembers(groupId);
+      loadDashboard();
     }
 
     async function saveBudget() {
       const groupId = document.getElementById('manageGroup').value;
-      const monthly_budget = Number(document.getElementById('budgetInput').value);
-      if (!groupId || monthly_budget < 0) return alert('Valid budget daalo!');
-
+      const monthly_budget = document.getElementById('budgetInput').value;
       const res = await fetch(`/api/groups/${groupId}/budget`, {
         method: 'PUT',
         headers: getAuthHeaders(),
         body: JSON.stringify({ monthly_budget }),
       });
       const data = await res.json();
-      alert(data.message || data.error);
-      if (res.ok) loadGroupDashboard();
+      if (!res.ok) return alert(data.error || 'Budget save nahi ho paaya.');
+      await checkAuth(groupId);
+    }
+
+    function toggleSplitInputs() {
+      const type = document.getElementById('splitType').value;
+      document.getElementById('equalSplitBox').style.display = type === 'equal' ? 'block' : 'none';
+      document.getElementById('customSplitBox').style.display = type === 'custom' ? 'block' : 'none';
     }
 
     async function addExpense() {
-      const group_id = document.getElementById('expGroup').value;
-      const paid_by = document.getElementById('expPaidBy').value;
-      const title = document.getElementById('expTitle').value;
-      const category = document.getElementById('expCategory').value;
-      const amount = document.getElementById('expAmount').value;
+      const msgEl = document.getElementById('expenseMsg');
+      msgEl.innerText = '';
+
+      const group_id = document.getElementById('expenseGroup').value;
+      const title = document.getElementById('expenseTitle').value.trim();
+      const category = document.getElementById('expenseCategory').value;
+      const amount = document.getElementById('expenseAmount').value;
+      const paid_by = document.getElementById('paidBySelect').value;
       const split_type = document.getElementById('splitType').value;
-      const receiptFile = document.getElementById('expReceipt').files[0];
 
       const formData = new FormData();
       formData.append('group_id', group_id);
-      formData.append('paid_by', paid_by);
       formData.append('title', title);
       formData.append('category', category);
       formData.append('amount', amount);
+      formData.append('paid_by', paid_by);
       formData.append('split_type', split_type);
 
-      if (split_type === 'custom') {
-        const custom_splits = Array.from(document.querySelectorAll('.custom-share-input')).map((inp) => ({
-          user_id: Number(inp.dataset.userid),
+      if (split_type === 'equal') {
+        const selectedIds = Array.from(document.querySelectorAll('.equal-member-cb:checked')).map((cb) =>
+          Number(cb.value)
+        );
+        formData.append('split_user_ids', JSON.stringify(selectedIds));
+      } else {
+        const splits = Array.from(document.querySelectorAll('.custom-share-input')).map((inp) => ({
+          user_id: Number(inp.dataset.userId),
           share_amount: Number(inp.value || 0),
         }));
-        formData.append('custom_splits', JSON.stringify(custom_splits));
-      } else {
-        const split_user_ids = Array.from(document.querySelectorAll('#splitUsers input:checked')).map((cb) => Number(cb.value));
-        formData.append('split_user_ids', JSON.stringify(split_user_ids));
+        formData.append('custom_splits', JSON.stringify(splits));
       }
 
-      if (receiptFile) formData.append('receipt', receiptFile);
+      const fileInput = document.getElementById('receiptFile');
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        formData.append('receipt', fileInput.files[0]);
+      }
 
+      const token = sessionStorage.getItem('token');
       const res = await fetch('/api/expenses', {
         method: 'POST',
-        headers: getAuthHeaders(false),
+        headers: { Authorization: token ? `Bearer ${token}` : '' },
         body: formData,
       });
       const data = await res.json();
-      if (res.ok) {
-        alert('Expense added!');
-        document.getElementById('expTitle').value = '';
-        document.getElementById('expAmount').value = '';
-        document.getElementById('expReceipt').value = '';
-        loadGroupDashboard();
-      } else {
-        alert(data.error);
-      }
-    }
-
-    async function loadGroupDashboard() {
-      const groupId = document.getElementById('viewGroup').value;
-      if (!groupId) return alert('Pehle ek group banao!');
-      updateGroupPermissionUI(groupId);
-
-      const setRes = await fetch(`/api/groups/${groupId}/settlements`, { headers: getAuthHeaders() });
-      const setData = await setRes.json();
-      const setOut = document.getElementById('settlementOutput');
-      if (!setData.settlements || setData.settlements.length === 0) {
-        setOut.innerHTML = '<p>Sab hisaab barabar hai!</p>';
-      } else {
-        setOut.innerHTML = setData.settlements
-          .map(
-            (s) => `
-            <div class="settlement-item">
-              <span><strong>${s.from}</strong> ko <strong>${s.to}</strong> ko <strong>₹${s.amount}</strong> dene hain.</span>
-              <button class="btn-green btn-small" onclick="markAsPaid(${groupId}, ${s.fromId}, ${s.toId}, ${s.amount})">Mark as Paid</button>
-            </div>`
-          )
-          .join('');
-      }
-
-      const expRes = await fetch(`/api/groups/${groupId}/expenses`, { headers: getAuthHeaders() });
-      const expData = await expRes.json();
-      currentExpenses = expData.expenses || [];
-      renderExpenseTable();
-
-      const anaRes = await fetch(`/api/groups/${groupId}/analytics`, { headers: getAuthHeaders() });
-      const anaData = await anaRes.json();
-
-      const alertBox = document.getElementById('budgetAlertBox');
-      const budget = anaData.monthlyBudget || 0;
-      const spent = anaData.currentMonthSpent || 0;
-
-      if (budget > 0) {
-        const percent = Math.round((spent / budget) * 100);
-        if (percent >= 100) {
-          alertBox.innerHTML = `<div class="alert-danger">⚠️ Budget Crossed! Is mahine ₹${spent} kharch ho chuke hain (Limit: ₹${budget} — ${percent}%).</div>`;
-        } else if (percent >= 80) {
-          alertBox.innerHTML = `<div class="alert-warn">⚠️ Budget Alert! Aapne monthly limit ka ${percent}% (₹${spent} / ₹${budget}) kharch kar diya hai.</div>`;
-        } else {
-          alertBox.innerHTML = `<p style="color:#10b981; font-weight:bold;">Is mahine ka kharch: ₹${spent} / ₹${budget} (${percent}%)</p>`;
-        }
-      } else {
-        alertBox.innerHTML = '';
-      }
-
-      const labels = (anaData.analytics || []).map((a) => a.category);
-      const totals = (anaData.analytics || []).map((a) => Number(a.total));
-
-      if (chartInstance) chartInstance.destroy();
-      const ctx = document.getElementById('categoryChart').getContext('2d');
-      chartInstance = new Chart(ctx, {
-        type: 'pie',
-        data: {
-          labels,
-          datasets: [{ data: totals, backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'] }],
-        },
-      });
-    }
-
-    function renderExpenseTable() {
-      const search = (document.getElementById('searchInput').value || '').toLowerCase();
-      const catFilter = document.getElementById('filterCategory').value;
-
-      const filtered = currentExpenses.filter((e) => {
-        const matchText =
-          e.title.toLowerCase().includes(search) ||
-          (e.paid_by_name || '').toLowerCase().includes(search);
-        const matchCat = catFilter === 'ALL' || (e.category || 'General') === catFilter;
-        return matchText && matchCat;
-      });
-
-      const histOut = document.getElementById('historyOutput');
-      if (filtered.length === 0) {
-        histOut.innerHTML = '<p>Koi matching expense nahi mila.</p>';
+      if (!res.ok) {
+        msgEl.style.color = '#dc2626';
+        msgEl.innerText = data.error || 'Expense save nahi ho paaya.';
         return;
       }
 
-      histOut.innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Title</th>
-              <th>Category</th>
-              <th>Paid By</th>
-              <th>Amount</th>
-              <th>Receipt</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${filtered
-              .map((e) => {
-                const canMod = canUserModifyExpense(e);
-                return `
-                <tr>
-                  <td>${e.title}</td>
-                  <td>${e.category || 'General'}</td>
-                  <td>${e.paid_by_name}</td>
-                  <td>₹${e.amount}</td>
-                  <td>${e.receipt_url ? `<a href="${e.receipt_url}" target="_blank">View Bill</a>` : '-'}</td>
-                  <td>
-                    ${
-                      canMod
-                        ? `<div style="display:flex; gap:5px;">
-                            <button class="btn-amber" onclick="editExpense(${e.expense_id}, '${e.title.replace(/'/g, "\\'")}', '${e.category || 'General'}', ${e.amount})">Edit</button>
-                            <button class="btn-red" onclick="deleteExpense(${e.expense_id})">Delete</button>
-                          </div>`
-                        : '-'
-                    }
-                  </td>
-                </tr>`;
-              })
-              .join('')}
-          </tbody>
-        </table>`;
+      msgEl.style.color = '#16a34a';
+      msgEl.innerText = 'Expense save ho gaya!';
+      document.getElementById('expenseTitle').value = '';
+      document.getElementById('expenseAmount').value = '';
+      if (fileInput) fileInput.value = '';
+      loadDashboard();
     }
 
-    async function editExpense(expenseId, oldTitle, oldCategory, oldAmount) {
-      const title = prompt('Naya Title daalo:', oldTitle);
-      if (title === null) return;
-      const category = prompt('Category (Food, Travel, Rent, Shopping, General):', oldCategory);
-      if (category === null) return;
-      const amount = prompt('Naya Amount (₹) daalo:', oldAmount);
-      if (amount === null) return;
+    async function loadDashboard() {
+      const groupId = document.getElementById('viewGroup').value;
+      if (!groupId) return;
 
-      const res = await fetch(`/api/expenses/${expenseId}`, {
-        method: 'PUT',
-        headers: getAuthHeaders(),
-        body: JSON.stringify({ title, category, amount: Number(amount) }),
-      });
-      const data = await res.json();
-      if (res.ok) loadGroupDashboard();
-      else alert(data.error);
+      const [expRes, setRes, anaRes] = await Promise.all([
+        fetch(`/api/groups/${groupId}/expenses`, { headers: getAuthHeaders() }),
+        fetch(`/api/groups/${groupId}/settlements`, { headers: getAuthHeaders() }),
+        fetch(`/api/groups/${groupId}/analytics`, { headers: getAuthHeaders() }),
+      ]);
+
+      if (expRes.ok) {
+        const expData = await expRes.json();
+        currentExpenses = expData.expenses || [];
+        renderExpensesTable();
+      }
+
+      if (setRes.ok) {
+        const setData = await setRes.json();
+        const settlementsBox = document.getElementById('settlementsBox');
+        const settlements = setData.settlements || [];
+        settlementsBox.innerHTML = settlements.length
+          ? settlements
+              .map(
+                (s) => `
+                  <div class="settlement-item">
+                    <span><strong>${s.from}</strong> owes <strong>${s.to}</strong> ₹${Number(s.amount).toFixed(2)}</span>
+                    <button type="button" class="btn-small btn-green" onclick="markSettled(${groupId}, ${s.fromId}, ${s.toId}, ${s.amount})">Mark Paid</button>
+                  </div>`
+              )
+              .join('')
+          : '<p style="color: var(--muted);">Sabhi dues clear hain.</p>';
+      }
+
+      if (anaRes.ok) {
+        const anaData = await anaRes.json();
+        const budget = Number(anaData.monthlyBudget || 0);
+        const spent = Number(anaData.currentMonthSpent || 0);
+        const over = budget > 0 && spent > budget;
+
+        document.getElementById('budgetStatusBox').innerHTML = `
+          <div class="settlement-item" style="border-left-color: ${over ? '#dc2626' : '#16a34a'};">
+            <span>
+              <strong>This Month Spent:</strong> ₹${spent.toFixed(2)}
+              ${budget > 0 ? ` / <strong>Budget:</strong> ₹${budget.toFixed(2)}` : ''}
+            </span>
+            ${over ? '<strong style="color:#dc2626;">Budget Exceeded!</strong>' : ''}
+          </div>`;
+
+        const rows = anaData.analytics || [];
+        document.getElementById('analyticsBox').innerHTML = rows.length
+          ? rows
+              .map(
+                (r) => `
+                  <div class="settlement-item" style="border-left-color: #0284c7; padding: 6px 10px; flex-wrap: nowrap;">
+                    <span style="white-space: nowrap;"><strong>${r.category}</strong></span>
+                    <span style="white-space: nowrap; font-weight: bold;">₹${Number(r.total).toFixed(2)}</span>
+                  </div>`
+              )
+              .join('')
+          : '<p style="color: var(--muted);">Koi category data nahi hai.</p>';
+      }
     }
 
-    async function markAsPaid(group_id, payer_id, payee_id, amount) {
-      await fetch('/api/settlements', {
+    async function markSettled(group_id, payer_id, payee_id, amount) {
+      const res = await fetch('/api/settlements', {
         method: 'POST',
         headers: getAuthHeaders(),
         body: JSON.stringify({ group_id, payer_id, payee_id, amount }),
       });
-      loadGroupDashboard();
+      if (res.ok) loadDashboard();
+    }
+
+    function renderExpensesTable() {
+      const tbody = document.getElementById('expensesTbody');
+      if (!tbody) return;
+      const q = (document.getElementById('searchExpense').value || '').toLowerCase();
+      const cat = document.getElementById('filterCategory').value || '';
+
+      const filtered = currentExpenses.filter((e) => {
+        const matchesCat = !cat || e.category === cat;
+        const matchesText =
+          !q ||
+          (e.title && e.title.toLowerCase().includes(q)) ||
+          (e.paid_by_name && e.paid_by_name.toLowerCase().includes(q));
+        return matchesCat && matchesText;
+      });
+
+      tbody.innerHTML = filtered.length
+        ? filtered
+            .map((e) => {
+              const canEditDelete =
+                isSuperAdmin ||
+                (currentUserId !== null && String(e.created_by) === String(currentUserId));
+              return `
+                <tr>
+                  <td>${e.title}</td>
+                  <td>${e.category || 'General'}</td>
+                  <td>₹${Number(e.amount).toFixed(2)}</td>
+                  <td>${e.paid_by_name || ''}</td>
+                  <td>${e.receipt_url ? `<a href="${e.receipt_url}" target="_blank" style="color:#38bdf8;">View</a>` : '-'}</td>
+                  <td>
+                    ${
+                      canEditDelete
+                        ? `<button type="button" class="btn-small" onclick="editExpense(${e.expense_id}, '${String(e.title || '').replace(/'/g, "\\'")}', '${e.category || 'General'}', ${Number(e.amount)})">Edit</button>
+                           <button type="button" class="btn-small" style="background:#dc2626;" onclick="deleteExpense(${e.expense_id})">Del</button>`
+                        : '-'
+                    }
+                  </td>
+                </tr>`;
+            })
+            .join('')
+        : '<tr><td colspan="6">Koi expense nahi mila.</td></tr>';
+    }
+
+    async function editExpense(expenseId, oldTitle, oldCategory, oldAmount) {
+      const title = prompt('Naya Expense Title daalo:', oldTitle);
+      if (title === null || !title.trim()) return;
+      const category = prompt('Category daalo (Food, Travel, Stay, Shopping, Bills, General):', oldCategory) || 'General';
+      const amount = prompt('Naya Amount (₹) daalo:', oldAmount);
+      if (amount === null || Number(amount) <= 0) return;
+
+      const res = await fetch(`/api/expenses/${expenseId}`, {
+        method: 'PUT',
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ title: title.trim(), category: category.trim(), amount: Number(amount) }),
+      });
+      const data = await res.json();
+      if (!res.ok) return alert(data.error || 'Expense update nahi ho paaya.');
+      loadDashboard();
     }
 
     async function deleteExpense(expenseId) {
-      if (!confirm('Is expense ko delete karna hai?')) return;
-      const res = await fetch(`/api/expenses/${expenseId}`, { method: 'DELETE', headers: getAuthHeaders() });
+      if (!confirm('Kya aap is expense ko delete karna chahte hain?')) return;
+      const res = await fetch(`/api/expenses/${expenseId}`, {
+        method: 'DELETE',
+        headers: getAuthHeaders(),
+      });
       const data = await res.json();
-      if (res.ok) loadGroupDashboard();
-      else alert(data.error);
+      if (!res.ok) return alert(data.error || 'Expense delete nahi ho paaya.');
+      loadDashboard();
     }
 
-    function exportCSV() {
-      if (currentExpenses.length === 0) return alert('Export karne ke liye koi expense nahi hai!');
-      let csv = 'Title,Category,Paid By,Amount,Date\n';
-      currentExpenses.forEach((e) => {
-        csv += `"${e.title}","${e.category || 'General'}","${e.paid_by_name}",${e.amount},"${e.created_at}"\n`;
-      });
-      const blob = new Blob([csv], { type: 'text/csv' });
+    function downloadCSV() {
+      if (!currentExpenses.length) return alert('Export karne ke liye koi expense nahi hai.');
+      const headers = ['Title', 'Category', 'Amount', 'Paid By'];
+      const rows = currentExpenses.map((e) => [
+        `"${String(e.title || '').replace(/"/g, '""')}"`,
+        `"${String(e.category || 'General').replace(/"/g, '""')}"`,
+        Number(e.amount || 0).toFixed(2),
+        `"${String(e.paid_by_name || '').replace(/"/g, '""')}"`,
+      ]);
+      const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'group-expenses.csv';
+      a.download = 'expenses.csv';
       a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function toggleUsersList() {
+      const box = document.getElementById('allUsersBox');
+      const listEl = document.getElementById('allUsersList');
+      if (!box || !listEl) return;
+
+      const isHidden = box.style.display === 'none';
+      box.style.display = isHidden ? 'block' : 'none';
+      if (!isHidden) return;
+
+      listEl.innerHTML = '<p>Loading logged-in users...</p>';
+
+      const res = await fetch('/api/users', { headers: getAuthHeaders() });
+      const data = await res.json();
+      if (!res.ok) {
+        listEl.innerHTML = `<p style="color:#dc2626;">${data.error || 'Users load nahi ho paaye.'}</p>`;
+        return;
+      }
+
+      const users = data.users || [];
+      if (users.length === 0) {
+        listEl.innerHTML = '<p>Abhi tak kisi user ne login nahi kiya hai.</p>';
+        return;
+      }
+
+      listEl.innerHTML = users
+        .map((u) => {
+          const loginTime = u.last_login ? new Date(u.last_login).toLocaleString('en-IN') : '';
+          return `
+            <div class="settlement-item" style="border-left-color: #0f766e; padding: 7px 10px;">
+              <span>
+                <strong>#${u.user_id} — ${u.full_name}</strong> (${u.email})
+                ${loginTime ? `<br><small style="opacity:0.8;">Last Login: ${loginTime}</small>` : ''}
+              </span>
+            </div>`;
+        })
+        .join('');
     }
 
     checkAuth();

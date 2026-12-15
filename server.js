@@ -108,6 +108,37 @@ app.post('/api/auth/login', async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+// Change Password (Logged-in User)
+app.post('/api/auth/change-password', authenticateToken, async (req, res) => {
+  const { currentPassword, newPassword } = req.body;
+
+  if (!currentPassword || !newPassword) {
+    return res.status(400).json({ error: 'Purana aur naya dono password bharna zaroori hai.' });
+  }
+  if (newPassword.length < 6) {
+    return res.status(400).json({ error: 'Naya password kam se kam 6 characters ka hona chahiye.' });
+  }
+
+  try {
+    const result = await pool.query('SELECT password_hash FROM users WHERE user_id = $1', [req.user.userId]);
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: 'User nahi mila.' });
+    }
+
+    const isMatch = await bcrypt.compare(currentPassword, result.rows[0].password_hash);
+    if (!isMatch) {
+      return res.status(401).json({ error: 'Purana (current) password galat hai.' });
+    }
+
+    const newHash = await bcrypt.hash(newPassword, 10);
+    await pool.query('UPDATE users SET password_hash = $1 WHERE user_id = $2', [newHash, req.user.userId]);
+
+    res.json({ message: 'Password successfully change ho gaya!' });
+  } catch (err) {
+    console.error('Change password error:', err);
+    res.status(500).json({ error: 'Password change karte waqt server error aaya.' });
+  }
+});
 
 // --- 2. Groups & Permissions ---
 app.get('/api/init', authenticateToken, async (req, res) => {
